@@ -88,7 +88,7 @@ func TestRun(t *testing.T) {
 	}
 
 	inOrder(t, got, `"200"`, `"404"`)
-	inOrder(t, got, `"Apple"`, `"ListPetsOk"`, `"Zebra"`)
+	inOrder(t, got, `"Apple"`, `"Pets"`, `"Zebra"`)
 
 	if strings.Contains(got, "x-flattened-from") {
 		t.Error("marked origins without -mark-origin")

@@ -45,7 +45,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Scalars and lists of scalars stay where they are; what has a shape of its own gets a name.",
+            "description": "Scalars and lists of scalars stay where they are; what has a shape of its own gets a name. The schema of a success of an operation that reads is named after what it reads.",
             "content": {
               "application/json": {
                 "schema": {
@@ -195,7 +195,8 @@
                             "type": "string"
                           }
                         }
-                      }
+                      },
+                      "description": "An item of a list is named the singular of the list, where that is free; statuses' is not."
                     },
                     "position": {
                       "description": "A tuple is named like an object, and so is a position of it that has properties.",
@@ -352,6 +353,33 @@
                       "items": {
                         "$ref": "#/components/schemas/Entry"
                       }
+                    },
+                    "offers": {
+                      "description": "What says what type it is, as JSON-LD does, is named after that, also as a URL.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "string",
+                            "const": "Offer"
+                          },
+                          "seller": {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "string",
+                                "enum": [
+                                  "https://schema.org/Organization"
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -438,7 +466,22 @@
         "operationId": "listOwners",
         "responses": {
           "200": {
-            "description": "no content"
+            "description": "A list that an operation reads is named the plural of what it reads.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -471,7 +514,7 @@
         },
         "x-go-name": "Page"
       },
-      "ListPetsOkOwner": {
+      "PetsOwner": {
         "type": "string"
       },
       "Entry": {

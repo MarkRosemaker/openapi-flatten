@@ -103,7 +103,7 @@
         },
         "x-go-name": "Page"
       },
-      "ListPetsOkOwner": {
+      "PetsOwner": {
         "type": "string"
       },
       "Entry": {
@@ -139,7 +139,7 @@
         },
         "x-flattened-from": "#/components/parameters/filter/content/application~1json/schema"
       },
-      "ListPetsOk": {
+      "Pets": {
         "type": "object",
         "properties": {
           "name": {
@@ -209,13 +209,13 @@
             "$ref": "#/components/schemas/MotionAdjustments"
           },
           "last_run_at": {
-            "$ref": "#/components/schemas/ListPetsOkLastRunAt"
+            "$ref": "#/components/schemas/PetsLastRunAt"
           },
           "sitter": {
             "description": "What may also be null stays, and what it is otherwise is named as it would be on its own, with what it says of itself.",
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ListPetsOkSitter"
+                "$ref": "#/components/schemas/PetsSitter"
               },
               {
                 "type": "null"
@@ -223,41 +223,41 @@
             ]
           },
           "status": {
-            "$ref": "#/components/schemas/ListPetsOkStatus"
+            "$ref": "#/components/schemas/PetsStatus"
           },
           "statuses": {
-            "$ref": "#/components/schemas/ListPetsOkStatuses"
+            "$ref": "#/components/schemas/PetsStatuses"
           },
           "owner": {
-            "$ref": "#/components/schemas/ListPetsOkOwner2"
+            "$ref": "#/components/schemas/PetsOwner2"
           },
           "friends": {
-            "$ref": "#/components/schemas/ListPetsOkFriends"
+            "$ref": "#/components/schemas/PetsFriends"
           },
           "position": {
-            "$ref": "#/components/schemas/ListPetsOkPosition"
+            "$ref": "#/components/schemas/PetsPosition"
           },
           "counts": {
             "description": "The values of a map, its keys and what it must not be are named like anything else.",
             "type": "object",
             "not": {
-              "$ref": "#/components/schemas/ListPetsOkCountsNot"
+              "$ref": "#/components/schemas/PetsCountsNot"
             },
             "additionalProperties": {
-              "$ref": "#/components/schemas/ListPetsOkCountsValue"
+              "$ref": "#/components/schemas/PetsCountsValue"
             },
             "propertyNames": {
-              "$ref": "#/components/schemas/ListPetsOkCountsKey"
+              "$ref": "#/components/schemas/PetsCountsKey"
             }
           },
           "contact": {
-            "$ref": "#/components/schemas/ListPetsOkContact"
+            "$ref": "#/components/schemas/PetsContact"
           },
           "animal": {
-            "$ref": "#/components/schemas/ListPetsOkAnimal"
+            "$ref": "#/components/schemas/PetsAnimal"
           },
           "slash/key": {
-            "$ref": "#/components/schemas/ListPetsOkSlashKey"
+            "$ref": "#/components/schemas/PetsSlashKey"
           },
           "pages": {
             "$ref": "#/components/schemas/Pages"
@@ -274,6 +274,9 @@
           },
           "lastEntries": {
             "$ref": "#/components/schemas/LastEntries"
+          },
+          "offers": {
+            "$ref": "#/components/schemas/PetsOffers"
           }
         },
         "x-flattened-from": "#/components/responses/ListPetsOk/content/application~1json/schema"
@@ -286,39 +289,39 @@
             "type": "number"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/motion_adjustments"
+        "x-flattened-from": "#/components/schemas/Pets/properties/motion_adjustments"
       },
-      "ListPetsOkLastRunAt": {
+      "PetsLastRunAt": {
         "description": "A union is named after its owner too: what its property says is what the value means.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/ListPetsOkLastRunAtOneOf0"
+            "$ref": "#/components/schemas/PetsLastRunAtOneOf0"
           },
           {
-            "$ref": "#/components/schemas/ListPetsOkLastRunAtOneOf1"
+            "$ref": "#/components/schemas/PetsLastRunAtOneOf1"
           }
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/last_run_at"
+        "x-flattened-from": "#/components/schemas/Pets/properties/last_run_at"
       },
-      "ListPetsOkLastRunAtOneOf0": {
+      "PetsLastRunAtOneOf0": {
         "type": "object",
         "properties": {
           "at": {
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkLastRunAt/oneOf/0"
+        "x-flattened-from": "#/components/schemas/PetsLastRunAt/oneOf/0"
       },
-      "ListPetsOkLastRunAtOneOf1": {
+      "PetsLastRunAtOneOf1": {
         "type": "object",
         "properties": {
           "never": {
             "type": "boolean"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkLastRunAt/oneOf/1"
+        "x-flattened-from": "#/components/schemas/PetsLastRunAt/oneOf/1"
       },
-      "ListPetsOkSitter": {
+      "PetsSitter": {
         "description": "What may also be null stays, and what it is otherwise is named as it would be on its own, with what it says of itself.",
         "type": "object",
         "properties": {
@@ -326,32 +329,32 @@
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/sitter/anyOf/0"
+        "x-flattened-from": "#/components/schemas/Pets/properties/sitter/anyOf/0"
       },
-      "ListPetsOkStatus": {
+      "PetsStatus": {
         "type": "string",
         "enum": [
           "available",
           "sold"
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/status"
+        "x-flattened-from": "#/components/schemas/Pets/properties/status"
       },
-      "ListPetsOkStatuses": {
+      "PetsStatuses": {
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ListPetsOkStatusesItem"
+          "$ref": "#/components/schemas/PetsStatusesItem"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/statuses"
+        "x-flattened-from": "#/components/schemas/Pets/properties/statuses"
       },
-      "ListPetsOkStatusesItem": {
+      "PetsStatusesItem": {
         "type": "string",
         "enum": [
           "available",
           "sold"
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOkStatuses/items"
+        "x-flattened-from": "#/components/schemas/PetsStatuses/items"
       },
-      "ListPetsOkOwner2": {
+      "PetsOwner2": {
         "description": "Its name is taken already, so it is numbered.",
         "type": "object",
         "properties": {
@@ -359,25 +362,26 @@
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/owner"
+        "x-flattened-from": "#/components/schemas/Pets/properties/owner"
       },
-      "ListPetsOkFriends": {
+      "PetsFriends": {
+        "description": "An item of a list is named the singular of the list, where that is free; statuses' is not.",
         "type": "array",
         "items": {
-          "$ref": "#/components/schemas/ListPetsOkFriendsItem"
+          "$ref": "#/components/schemas/PetsFriend"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/friends"
+        "x-flattened-from": "#/components/schemas/Pets/properties/friends"
       },
-      "ListPetsOkFriendsItem": {
+      "PetsFriend": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkFriends/items"
+        "x-flattened-from": "#/components/schemas/PetsFriends/items"
       },
-      "ListPetsOkPosition": {
+      "PetsPosition": {
         "description": "A tuple is named like an object, and so is a position of it that has properties.",
         "type": "array",
         "prefixItems": [
@@ -385,54 +389,54 @@
             "type": "string"
           },
           {
-            "$ref": "#/components/schemas/ListPetsOkPositionItem1"
+            "$ref": "#/components/schemas/PetsPositionItem1"
           }
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/position"
+        "x-flattened-from": "#/components/schemas/Pets/properties/position"
       },
-      "ListPetsOkPositionItem1": {
+      "PetsPositionItem1": {
         "type": "object",
         "properties": {
           "x": {
             "type": "number"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkPosition/prefixItems/1"
+        "x-flattened-from": "#/components/schemas/PetsPosition/prefixItems/1"
       },
-      "ListPetsOkCountsValue": {
+      "PetsCountsValue": {
         "type": "object",
         "properties": {
           "n": {
             "type": "integer"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/counts/additionalProperties"
+        "x-flattened-from": "#/components/schemas/Pets/properties/counts/additionalProperties"
       },
-      "ListPetsOkCountsKey": {
+      "PetsCountsKey": {
         "type": "string",
         "enum": [
           "north",
           "south"
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/counts/propertyNames"
+        "x-flattened-from": "#/components/schemas/Pets/properties/counts/propertyNames"
       },
-      "ListPetsOkCountsNot": {
+      "PetsCountsNot": {
         "type": "object",
         "properties": {
           "deleted": {
             "type": "boolean"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/counts/not"
+        "x-flattened-from": "#/components/schemas/Pets/properties/counts/not"
       },
-      "ListPetsOkContact": {
+      "PetsContact": {
         "description": "An alternative is named by its title, or else by its position; a scalar or null stays.",
         "oneOf": [
           {
             "$ref": "#/components/schemas/APerson"
           },
           {
-            "$ref": "#/components/schemas/ListPetsOkContactOneOf1"
+            "$ref": "#/components/schemas/PetsContactOneOf1"
           },
           {
             "type": "string"
@@ -441,7 +445,7 @@
             "type": "null"
           }
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/contact"
+        "x-flattened-from": "#/components/schemas/Pets/properties/contact"
       },
       "APerson": {
         "title": "A person",
@@ -451,25 +455,25 @@
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkContact/oneOf/0"
+        "x-flattened-from": "#/components/schemas/PetsContact/oneOf/0"
       },
-      "ListPetsOkContactOneOf1": {
+      "PetsContactOneOf1": {
         "type": "object",
         "properties": {
           "id": {
             "type": "integer"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkContact/oneOf/1"
+        "x-flattened-from": "#/components/schemas/PetsContact/oneOf/1"
       },
-      "ListPetsOkAnimal": {
+      "PetsAnimal": {
         "description": "So is a part of an allOf, and a union inside it; a part without a shape of its own stays.",
         "allOf": [
           {
-            "$ref": "#/components/schemas/ListPetsOkAnimalAllOf0"
+            "$ref": "#/components/schemas/PetsAnimalAllOf0"
           },
           {
-            "$ref": "#/components/schemas/ListPetsOkAnimalAllOf1"
+            "$ref": "#/components/schemas/PetsAnimalAllOf1"
           },
           {
             "required": [
@@ -477,27 +481,27 @@
             ]
           }
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/animal"
+        "x-flattened-from": "#/components/schemas/Pets/properties/animal"
       },
-      "ListPetsOkAnimalAllOf0": {
+      "PetsAnimalAllOf0": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkAnimal/allOf/0"
+        "x-flattened-from": "#/components/schemas/PetsAnimal/allOf/0"
       },
-      "ListPetsOkAnimalAllOf1": {
+      "PetsAnimalAllOf1": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/ACat"
           },
           {
-            "$ref": "#/components/schemas/ListPetsOkAnimalAllOf1OneOf1"
+            "$ref": "#/components/schemas/PetsAnimalAllOf1OneOf1"
           }
         ],
-        "x-flattened-from": "#/components/schemas/ListPetsOkAnimal/allOf/1"
+        "x-flattened-from": "#/components/schemas/PetsAnimal/allOf/1"
       },
       "ACat": {
         "title": "A cat",
@@ -507,25 +511,25 @@
             "type": "boolean"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkAnimalAllOf1/oneOf/0"
+        "x-flattened-from": "#/components/schemas/PetsAnimalAllOf1/oneOf/0"
       },
-      "ListPetsOkAnimalAllOf1OneOf1": {
+      "PetsAnimalAllOf1OneOf1": {
         "type": "object",
         "properties": {
           "bark": {
             "type": "boolean"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOkAnimalAllOf1/oneOf/1"
+        "x-flattened-from": "#/components/schemas/PetsAnimalAllOf1/oneOf/1"
       },
-      "ListPetsOkSlashKey": {
+      "PetsSlashKey": {
         "type": "object",
         "properties": {
           "a": {
             "type": "string"
           }
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/slash~1key"
+        "x-flattened-from": "#/components/schemas/Pets/properties/slash~1key"
       },
       "Pages": {
         "description": "A list of a component moves to the components as its plural, with what it says.",
@@ -533,7 +537,7 @@
         "items": {
           "$ref": "#/components/schemas/Page"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/pages"
+        "x-flattened-from": "#/components/schemas/Pets/properties/pages"
       },
       "EntriesList": {
         "description": "A list of a list is named the list and List.",
@@ -541,7 +545,7 @@
         "items": {
           "$ref": "#/components/schemas/Entries"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/entryLists"
+        "x-flattened-from": "#/components/schemas/Pets/properties/entryLists"
       },
       "PageWithChildrenList": {
         "description": "So is a list of what adding s does not make plural.",
@@ -549,7 +553,7 @@
         "items": {
           "$ref": "#/components/schemas/PageWithChildren"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/family"
+        "x-flattened-from": "#/components/schemas/Pets/properties/family"
       },
       "LastEntries": {
         "description": "A list of a component whose plural another list, with other bounds, holds is named after its property.",
@@ -558,7 +562,47 @@
         "items": {
           "$ref": "#/components/schemas/Entry"
         },
-        "x-flattened-from": "#/components/schemas/ListPetsOk/properties/lastEntries"
+        "x-flattened-from": "#/components/schemas/Pets/properties/lastEntries"
+      },
+      "PetsOffers": {
+        "description": "What says what type it is, as JSON-LD does, is named after that, also as a URL.",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Offer"
+        },
+        "x-flattened-from": "#/components/schemas/Pets/properties/offers"
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "const": "Offer"
+          },
+          "seller": {
+            "$ref": "#/components/schemas/Organization"
+          }
+        },
+        "x-flattened-from": "#/components/schemas/PetsOffers/items"
+      },
+      "Organization": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "$ref": "#/components/schemas/OrganizationType"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/schemas/Offer/properties/seller"
+      },
+      "OrganizationType": {
+        "type": "string",
+        "enum": [
+          "https://schema.org/Organization"
+        ],
+        "x-flattened-from": "#/components/schemas/Organization/properties/@type"
       },
       "ListPetsNotFound": {
         "type": "string",
@@ -573,6 +617,22 @@
           }
         },
         "x-flattened-from": "#/components/requestBodies/CreatePet/content/application~1json/schema"
+      },
+      "Owners": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Owner"
+        },
+        "x-flattened-from": "#/components/responses/ListOwnersOk/content/application~1json/schema"
+      },
+      "Owner": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/schemas/Owners/items"
       },
       "PageParent": {
         "type": "object",
@@ -636,11 +696,11 @@
         }
       },
       "ListPetsOk": {
-        "description": "Scalars and lists of scalars stay where they are; what has a shape of its own gets a name.",
+        "description": "Scalars and lists of scalars stay where they are; what has a shape of its own gets a name. The schema of a success of an operation that reads is named after what it reads.",
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/ListPetsOk"
+              "$ref": "#/components/schemas/Pets"
             }
           }
         }
@@ -666,7 +726,14 @@
         }
       },
       "ListOwnersOk": {
-        "description": "no content"
+        "description": "A list that an operation reads is named the plural of what it reads.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Owners"
+            }
+          }
+        }
       },
       "GetRootOk": {
         "description": "no content"
