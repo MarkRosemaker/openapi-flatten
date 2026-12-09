@@ -119,7 +119,7 @@ func TestDocument_ValidComponentNames(t *testing.T) {
   "openapi": "3.1.0",
   "info": {"title": "t", "version": "1"},
   "paths": {"/a/{v}": {"get": {
-    "operationId": "get_a-{v}",
+    "operationId": "put_a-{v}",
     "parameters": [{"name": "v", "in": "path", "required": true, "schema": {"type": "string"}}],
     "responses": {"200": {"description": "ok", "content": {"application/json": {"schema": {
       "type": "object",
@@ -143,7 +143,7 @@ func TestDocument_ValidComponentNames(t *testing.T) {
 	}
 
 	// the braces and the padding break words, so each word keeps its own capital
-	for _, want := range []string{"GetAVOk", "GetAVOkCasdiSFqTw7i8FtJGuQyFEq0"} {
+	for _, want := range []string{"PutAVOk", "PutAVOkCasdiSFqTw7i8FtJGuQyFEq0"} {
 		if _, ok := doc.Components.Schemas[want]; !ok {
 			t.Errorf("no schema %s among %v", want, slices.Collect(maps.Keys(doc.Components.Schemas)))
 		}
