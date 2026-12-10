@@ -20,3 +20,17 @@ func TestSingular(t *testing.T) {
 		}
 	}
 }
+
+func TestOperationNoun(t *testing.T) {
+	t.Parallel()
+
+	for opID, want := range map[string]string{
+		"getUser": "User", "listPets": "Pets", "retrieve-a-page-property": "PageProperty", "get_an_order": "Order",
+		"readTheDocs": "Docs", "getAPIKeys": "APIKeys", "getAnimal": "Animal", "get-a-b": "AB", "createUser": "",
+		"get": "", "getter": "",
+	} {
+		if got := operationNoun(opID); got != want {
+			t.Errorf("operationNoun(%q) = %q, want %q", opID, got, want)
+		}
+	}
+}
