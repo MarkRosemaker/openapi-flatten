@@ -309,6 +309,15 @@
                         }
                       ]
                     },
+                    "keeper": {
+                      "description": "An object that is one other schema and nothing more is a reference to it.",
+                      "type": "object",
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/PetsOwner"
+                        }
+                      ]
+                    },
                     "slash/key": {
                       "type": "object",
                       "properties": {

@@ -256,6 +256,10 @@
           "animal": {
             "$ref": "#/components/schemas/PetsAnimal"
           },
+          "keeper": {
+            "description": "An object that is one other schema and nothing more is a reference to it.",
+            "$ref": "#/components/schemas/PetsOwner"
+          },
           "slash/key": {
             "$ref": "#/components/schemas/PetsSlashKey"
           },
