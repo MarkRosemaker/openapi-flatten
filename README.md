@@ -5,7 +5,7 @@
 
 # openapi-flatten
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-flatten.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-flatten) ![Code Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-flatten.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-flatten) ![Code Coverage](https://img.shields.io/badge/coverage-93%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 <h3 align="center">Give every type in your API spec a name and a home.</h3>
 
