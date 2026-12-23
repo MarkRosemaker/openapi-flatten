@@ -1,5 +1,7 @@
 - **Promotes inline schemas** to `components/schemas`, leaving simple scalars in place
 - **Promotes responses, request bodies, and parameters** to their respective `components` sections
+- **Flattens webhooks, callbacks and headers** as it does paths: their operations' bodies, responses and
+  parameters, and the schemas of response, component and encoding headers
 - **Generates readable PascalCase names** with automatic collision avoidance, and,
   if asked, marks each with where it came from (`x-flattened-from`)
 - **Hoists shared parameters** common to every operation on a path up to the path item

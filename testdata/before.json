@@ -505,6 +505,133 @@
           }
         }
       }
+    },
+    "/v1/subscriptions": {
+      "post": {
+        "description": "A callback's operations are flattened as a path's; one without an ID is named after the operation and the callback. A response header's schema is named after the response and the header: an enum moves, a scalar stays.",
+        "operationId": "subscribe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Subscribed.",
+            "headers": {
+              "X-Plan": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "free",
+                    "paid"
+                  ]
+                }
+              },
+              "X-Rate-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Next": {
+                "description": "A header may have content in place of a schema.",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "cursor": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "callbacks": {
+          "onEvent": {
+            "{$request.body#/url}": {
+              "post": {
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "204": {
+                    "description": "Received."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/uploads": {
+      "post": {
+        "description": "The headers of a part of a form are named after the form and the part.",
+        "operationId": "upload",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "headers": {
+                    "X-Kind": {
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "image",
+                          "text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Uploaded."
+          }
+        }
+      }
     }
   },
   "components": {
@@ -607,6 +734,98 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "headers": {
+      "X-Region": {
+        "description": "A component header's schema is named after the header.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "eu",
+            "us"
+          ]
+        }
+      }
+    },
+    "callbacks": {
+      "onDone": {
+        "{$request.body#/url}": {
+          "post": {
+            "description": "A component callback's operations are named after the callback.",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "responses": {
+              "204": {
+                "description": "Received."
+              }
+            }
+          }
+        }
+      }
+    },
+    "pathItems": {
+      "ping": {
+        "post": {
+          "description": "A component path item's operations are named after it.",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "204": {
+              "description": "Received."
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "petAdopted": {
+      "post": {
+        "description": "A webhook's operations are flattened as a path's; one without an ID is named after the webhook.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Received."
           }
         }
       }

@@ -90,6 +90,65 @@
           }
         }
       }
+    },
+    "/subscriptions": {
+      "post": {
+        "description": "A callback's operations are flattened as a path's; one without an ID is named after the operation and the callback. A response header's schema is named after the response and the header: an enum moves, a scalar stays.",
+        "operationId": "subscribe",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/Subscribe"
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/SubscribeCreated"
+          }
+        },
+        "callbacks": {
+          "onEvent": {
+            "{$request.body#/url}": {
+              "post": {
+                "requestBody": {
+                  "$ref": "#/components/requestBodies/SubscribeOnEvent"
+                },
+                "responses": {
+                  "204": {
+                    "$ref": "#/components/responses/SubscribeOnEventNoContent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "post": {
+        "description": "The headers of a part of a form are named after the form and the part.",
+        "operationId": "upload",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/Upload"
+        },
+        "responses": {
+          "204": {
+            "$ref": "#/components/responses/UploadNoContent"
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "petAdopted": {
+      "post": {
+        "description": "A webhook's operations are flattened as a path's; one without an ID is named after the webhook.",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/PetAdopted"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PetAdoptedOk"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -638,6 +697,71 @@
         },
         "x-flattened-from": "#/components/schemas/Owners/items"
       },
+      "Subscribe": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/Subscribe/content/application~1json/schema"
+      },
+      "SubscribeCreatedXPlan": {
+        "type": "string",
+        "enum": [
+          "free",
+          "paid"
+        ],
+        "x-flattened-from": "#/components/responses/SubscribeCreated/headers/X-Plan/schema"
+      },
+      "SubscribeCreatedXNext": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/responses/SubscribeCreated/headers/X-Next/content/application~1json/schema"
+      },
+      "SubscribeOnEvent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/SubscribeOnEvent/content/application~1json/schema"
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/Upload/content/multipart~1form-data/schema"
+      },
+      "UploadFileXKind": {
+        "type": "string",
+        "enum": [
+          "image",
+          "text"
+        ],
+        "x-flattened-from": "#/components/requestBodies/Upload/content/multipart~1form-data/encoding/file/headers/X-Kind/schema"
+      },
+      "PetAdopted": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/PetAdopted/content/application~1json/schema"
+      },
       "PageParent": {
         "type": "object",
         "properties": {
@@ -673,6 +797,32 @@
           }
         },
         "x-flattened-from": "#/components/requestBodies/Lookup/content/application~1json/schema"
+      },
+      "XRegion": {
+        "type": "string",
+        "enum": [
+          "eu",
+          "us"
+        ],
+        "x-flattened-from": "#/components/headers/X-Region/schema"
+      },
+      "OnDone": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/OnDone/content/application~1json/schema"
+      },
+      "Ping": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          }
+        },
+        "x-flattened-from": "#/components/requestBodies/Ping/content/application~1json/schema"
       }
     },
     "responses": {
@@ -741,6 +891,46 @@
       },
       "GetRootOk": {
         "description": "no content"
+      },
+      "SubscribeCreated": {
+        "description": "Subscribed.",
+        "headers": {
+          "X-Plan": {
+            "schema": {
+              "$ref": "#/components/schemas/SubscribeCreatedXPlan"
+            }
+          },
+          "X-Rate-Limit": {
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-Next": {
+            "description": "A header may have content in place of a schema.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscribeCreatedXNext"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SubscribeOnEventNoContent": {
+        "description": "Received."
+      },
+      "UploadNoContent": {
+        "description": "Uploaded."
+      },
+      "PetAdoptedOk": {
+        "description": "Received."
+      },
+      "OnDoneNoContent": {
+        "description": "Received."
+      },
+      "PingNoContent": {
+        "description": "Received."
       }
     },
     "parameters": {
@@ -794,6 +984,111 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/NewPet"
+            }
+          }
+        }
+      },
+      "Subscribe": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Subscribe"
+            }
+          }
+        }
+      },
+      "SubscribeOnEvent": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SubscribeOnEvent"
+            }
+          }
+        }
+      },
+      "Upload": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Upload"
+            },
+            "encoding": {
+              "file": {
+                "headers": {
+                  "X-Kind": {
+                    "schema": {
+                      "$ref": "#/components/schemas/UploadFileXKind"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PetAdopted": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PetAdopted"
+            }
+          }
+        }
+      },
+      "OnDone": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OnDone"
+            }
+          }
+        }
+      },
+      "Ping": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Ping"
+            }
+          }
+        }
+      }
+    },
+    "headers": {
+      "X-Region": {
+        "description": "A component header's schema is named after the header.",
+        "schema": {
+          "$ref": "#/components/schemas/XRegion"
+        }
+      }
+    },
+    "callbacks": {
+      "onDone": {
+        "{$request.body#/url}": {
+          "post": {
+            "description": "A component callback's operations are named after the callback.",
+            "requestBody": {
+              "$ref": "#/components/requestBodies/OnDone"
+            },
+            "responses": {
+              "204": {
+                "$ref": "#/components/responses/OnDoneNoContent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "pathItems": {
+      "ping": {
+        "post": {
+          "description": "A component path item's operations are named after it.",
+          "requestBody": {
+            "$ref": "#/components/requestBodies/Ping"
+          },
+          "responses": {
+            "204": {
+              "$ref": "#/components/responses/PingNoContent"
             }
           }
         }

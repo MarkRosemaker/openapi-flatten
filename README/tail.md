@@ -128,6 +128,21 @@ Inline parameters are moved to `components/parameters` using the parameter's own
 Once flattened, parameters that appear on *every* operation of a path are hoisted up
 to that path item's shared `parameters` list, and the per-operation copies removed.
 
+### Webhooks and callbacks
+
+The operations of a webhook, of a callback and of a component path item are
+flattened as a path's are. One without an `operationId` takes the webhook's name,
+the component's name, or its operation's ID and the callback's name, so a
+callback `onEvent` of `subscribe` gives `SubscribeOnEvent` and
+`SubscribeOnEventNoContent`.
+
+### Headers
+
+The schema or content of a response's header is named after the response and
+the header, as `SubscribeCreatedXPlan`; a component header's after itself, as
+`XRegion`; and a header of a form's part after the form and the part, as
+`UploadFileXKind`. As anywhere, a scalar stays where it is.
+
 ### Common path prefix
 
 If every path in the document begins with the same segment — a version prefix such
