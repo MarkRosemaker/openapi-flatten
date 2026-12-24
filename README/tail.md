@@ -125,8 +125,8 @@ has a `title`.
 
 Inline parameters are moved to `components/parameters` using the parameter's own `name` field.
 
-Once flattened, parameters that appear on *every* operation of a path are hoisted up
-to that path item's shared `parameters` list, and the per-operation copies removed.
+Component parameters that *every* operation of a path refers to are hoisted up
+to that path item's shared `parameters` list, and the per-operation references removed.
 
 ### Webhooks and callbacks
 
@@ -147,8 +147,9 @@ the header, as `SubscribeCreatedXPlan`; a component header's after itself, as
 
 If every path in the document begins with the same segment — a version prefix such
 as `/v1`, for example — that segment is stripped from the path keys and appended to
-each server URL instead. The effective URLs are unchanged; the paths just stop
-repeating themselves.
+each server URL instead, those of a single path or operation included. The effective URLs
+are unchanged; the paths just stop repeating themselves. A segment with a parameter, as
+`/{tenant}`, stays in the paths, and so does everything where the document names no server.
 
 ## Name generation
 
@@ -166,7 +167,7 @@ An `allOf` entry is named by its parent, the keyword and its position (`PetAllOf
 Errors include the full JSON path to the offending field, powered by [`errpath`](https://github.com/MarkRosemaker/errpath):
 
 ```
-paths["/pets"].post.responses["400"]["application/json"].schema: unimplemented schema ref type "null"
+paths["/pets"].GET.responses["400"].content["application/json"].schema: unimplemented schema type "foo"
 ```
 
 ## The openapi family
