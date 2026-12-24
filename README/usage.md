@@ -1,13 +1,18 @@
+### The command
+
 ```bash
 go get -tool github.com/MarkRosemaker/openapi-flatten/cmd/openapi-flatten
+go tool openapi-flatten -spec api/openapi.json
 ```
 
-or
+It flattens the specification in place, `api/openapi.json` if you name none, and sorts its
+components by name.
+
+### The package
 
 ```bash
 go get github.com/MarkRosemaker/openapi-flatten
 ```
-
 
 ```go
 import (
@@ -29,7 +34,7 @@ if err := flatten.Document(doc, flatten.Config{}); err != nil {
 // doc now has no nested inline objects — only $ref pointers
 ```
 
-`Document` is the entire public API. It modifies the document in place.
+`Document` is the one function there is. It modifies the document in place.
 
 With `Config{MarkOrigin: true}`, each schema `Document` moves into
 `components/schemas` gets an `x-flattened-from` extension: a JSON pointer to the

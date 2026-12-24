@@ -6,6 +6,7 @@ import (
 	"maps"
 	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/MarkRosemaker/openapi"
@@ -108,6 +109,125 @@ func TestDocument_OnePathKeepsItsPrefix(t *testing.T) {
 	if _, ok := doc.Paths["/v1/pets"]; !ok || doc.Servers[0].URL != "https://api.example.com" {
 		t.Errorf("got paths %v and server %s, want them as they were", doc.Paths, doc.Servers[0].URL)
 	}
+}
+
+// TestDocument_TitleWithoutLetters: a title no Go name can be made of, as one in Chinese, leaves the name as it is
+// without a title.
+func TestDocument_TitleWithoutLetters(t *testing.T) {
+	t.Parallel()
+
+	doc, err := openapi.LoadFromDataJSON([]byte(`{
+  "openapi": "3.1.0",
+  "info": {"title": "t", "version": "1"},
+  "paths": {"/user": {"get": {"operationId": "getUser", "responses": {"200": {"description": "ok", "content": {
+    "application/json": {"schema": {"title": "用户", "type": "object", "properties": {"kind": {"oneOf": [
+      {"title": "甲", "type": "object", "properties": {"a": {"type": "string"}}},
+      {"title": "B", "type": "object", "properties": {"b": {"type": "string"}}}
+    ]}}}}
+  }}}}}}
+}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if err := flatten.Document(doc, flatten.Config{}); err != nil {
+		t.Fatal(err)
+	}
+
+	if got, want := slices.Sorted(maps.Keys(doc.Components.Schemas)), []string{"B", "User", "UserKind", "UserKindOneOf0"}; !slices.Equal(got, want) {
+		t.Errorf("got schemas %q, want %q", got, want)
+	}
+}
+
+// TestDocument_PrefixKeepsURLs: wherever a common prefix goes, each operation answers at the URL it had.
+func TestDocument_PrefixKeepsURLs(t *testing.T) {
+	t.Parallel()
+
+	const op = `{"get": {"responses": {"200": {"description": "ok"}}}}`
+
+	for name, tc := range map[string]struct {
+		servers, paths string
+		want           []string // the paths afterwards
+	}{
+		"no server to take it": {
+			``, `"/v1/a": ` + op + `, "/v1/b": ` + op, []string{"/v1/a", "/v1/b"},
+		},
+		"servers of a path and an operation": {
+			`"servers": [{"url": "https://a.example/"}],`,
+			`"/v1/a": ` + op + `,
+				"/v1/b": {"servers": [{"url": "https://b.example"}], "get": {"responses": {"200": {"description": "ok"}}}},
+				"/v1/c": {"get": {"servers": [{"url": "https://c.example"}], "responses": {"200": {"description": "ok"}}}}`,
+			[]string{"/a", "/b", "/c"},
+		},
+		"a parameter in what is shared": {
+			`"servers": [{"url": "https://a.example"}],`,
+			`"/v1/users/{id}/posts": ` + op + `, "/v1/users/{id}/photos": ` + op,
+			[]string{"/{id}/photos", "/{id}/posts"},
+		},
+		"with and without a slash": {
+			`"servers": [{"url": "https://a.example"}],`, `"/v1": ` + op + `, "/v1/": ` + op, []string{"/v1", "/v1/"},
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			doc, err := openapi.LoadFromDataJSON([]byte(
+				`{"openapi": "3.1.0", "info": {"title": "t", "version": "1"}, ` + tc.servers + `"paths": {` + tc.paths + `}}`,
+			))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			before := urls(doc)
+
+			if err := flatten.Document(doc, flatten.Config{}); err != nil {
+				t.Fatal(err)
+			}
+
+			if got := urls(doc); !slices.Equal(got, before) {
+				t.Errorf("the operations answer at %q, before at %q", got, before)
+			}
+
+			got := []string{}
+			for path := range doc.Paths {
+				got = append(got, string(path))
+			}
+
+			if slices.Sort(got); !slices.Equal(got, tc.want) {
+				t.Errorf("got paths %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+// urls are the URLs the operations of doc answer at, sorted.
+func urls(doc *openapi.Document) []string {
+	var out []string
+
+	for path, pi := range doc.Paths {
+		for _, op := range pi.Operations {
+			servers := doc.Servers
+			if pi.Servers != nil {
+				servers = pi.Servers
+			}
+
+			if op.Servers != nil {
+				servers = op.Servers
+			}
+
+			if servers == nil {
+				servers = openapi.Servers{{URL: "/"}}
+			}
+
+			for _, s := range servers {
+				out = append(out, strings.TrimSuffix(s.URL, "/")+string(path))
+			}
+		}
+	}
+
+	slices.Sort(out)
+
+	return out
 }
 
 // TestDocument_ValidComponentNames: a name made from an operation ID or a property key holds only what a component
