@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261225195727-1976e46591ac
-	github.com/MarkRosemaker/openapi v0.0.0-20261229204740-bdd04e5eaf1b
+	github.com/MarkRosemaker/openapi v0.0.0-20261230230155-ae1d529d11b8
 	github.com/ettle/strcase v0.2.0
 )
 
@@ -15,6 +15,6 @@ require (
 	github.com/MarkRosemaker/ordmap v0.0.0-20261229204618-ec630cd2813b // indirect
 	github.com/MarkRosemaker/yaml v0.0.0-20261229204641-7d359647a41d // indirect
 	github.com/MarkRosemaker/yaml2json v0.0.0-20261229204615-d7e2d92fe6df // indirect
-	github.com/go-api-libs/types v0.0.0-20261225195729-b828d112b072 // indirect
+	github.com/go-api-libs/types v0.0.0-20261230225118-5eb9f1a13334 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
