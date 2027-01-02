@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/MarkRosemaker/errpath v0.0.0-20261231230128-10475af78cfb
-	github.com/MarkRosemaker/openapi v0.0.0-20261231230147-419fd66f9756
+	github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42
 	github.com/ettle/strcase v0.2.0
 )
 

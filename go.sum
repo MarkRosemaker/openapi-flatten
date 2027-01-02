@@ -6,8 +6,8 @@ github.com/MarkRosemaker/json2yaml v0.0.0-20261231230128-cd6bbfa3b13e h1:14cVYIh
 github.com/MarkRosemaker/json2yaml v0.0.0-20261231230128-cd6bbfa3b13e/go.mod h1:eUwIjjooIESK1Ymw4bbMdSDF6feAblyZjxyoo5o/W6U=
 github.com/MarkRosemaker/jsonutil v0.0.0-20261231230128-8f99ec7c7ed9 h1:KhRFUZ84MtnfsjaJtikpAUEw5vWp+EqQCVa1EDwKRPA=
 github.com/MarkRosemaker/jsonutil v0.0.0-20261231230128-8f99ec7c7ed9/go.mod h1:SzjJlgYFlzpbFGvUUoQgfEsWlbai63bvhDPK8J0MNYM=
-github.com/MarkRosemaker/openapi v0.0.0-20261231230147-419fd66f9756 h1:BcAPCTmouPG1HWWSinCv6LDeOs2U6PSXReIrwuf0z5o=
-github.com/MarkRosemaker/openapi v0.0.0-20261231230147-419fd66f9756/go.mod h1:xvWZ02Bg1b5WafDliztyHXmcjaEVAxivGN/G/tZ4A9c=
+github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42 h1:YAO91tLQIWwjNNszZOm4TFfOTjfj5BMkLVLc7s+WfMs=
+github.com/MarkRosemaker/openapi v0.0.0-20270102050307-712b65c1ad42/go.mod h1:xvWZ02Bg1b5WafDliztyHXmcjaEVAxivGN/G/tZ4A9c=
 github.com/MarkRosemaker/ordmap v0.0.0-20261231230138-627710b0a0f7 h1:lpUZgHR6+6ffu0enemnMDUBfDCh7azAvBBoWEPl+yD0=
 github.com/MarkRosemaker/ordmap v0.0.0-20261231230138-627710b0a0f7/go.mod h1:WmYRtPPsiutbObBumldZg35fI8kovH4ZpNhjLn6Bvgc=
 github.com/MarkRosemaker/yaml v0.0.0-20261231230138-4a9a67796e05 h1:a1ixk8EeemuqlxpJq6LTTaV00CZMpv06kmPWMArIAOk=
